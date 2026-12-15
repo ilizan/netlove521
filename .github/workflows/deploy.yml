@@ -38,12 +38,24 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 切换 Pages 来源前，先等同一提交的旧版分支发布结束，避免它覆盖新版。
+      - name: Wait for any branch-based Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        timeout-minutes: 10
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+            --jq '.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed") | .id')
+          if [ -n "$run_id" ]; then
+            gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --interval 5
+          fi
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
