@@ -14,7 +14,7 @@ body {
   box-sizing: border-box;
   min-height: 100vh;
   min-height: 100svh;
-  padding-bottom: min(20px, 4svh);
+  padding-bottom: min(20px, 3svh);
   text-align: center;
   background:
     radial-gradient(circle at 0.5px 0.5px, rgb(0 0 0 / 40%) 0.5px, transparent 0.6px) 0 0 / 3px 3px,
@@ -22,8 +22,10 @@ body {
 }
 
 .hero {
+  /* 给计时器、文案和底部留白预留空间。 */
+  --available-height: calc(100svh - 145px);
   box-sizing: border-box;
-  min-height: min(480px, 65svh);
+  min-height: min(480px, 65svh, var(--available-height));
   padding-top: min(120px, 16svh);
   text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
 }
@@ -49,7 +51,7 @@ h1 {
 @media (max-aspect-ratio: 1/1) {
   .hero {
     padding-top: 45svh;
-    min-height: 75svh;
+    min-height: min(75svh, var(--available-height));
   }
 }
 

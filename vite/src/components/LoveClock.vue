@@ -34,6 +34,7 @@ onUnmounted(() => clearInterval(timer))
       <span>{{ elapsed.minutes }}</span> 分钟
       <span>{{ elapsed.seconds }}</span> 秒
     </div>
+    <p class="promise">一日三餐，四季有你。</p>
   </section>
 </template>
 
@@ -63,5 +64,11 @@ span {
   color: red;
   font-size: 20px;
   text-shadow: 0 0 3px rgb(255 255 255 / 75%), 3px 3px 1px rgb(0 0 0 / 20%);
+}
+
+.promise {
+  margin: 6px 0 0;
+  font-size: 16px;
+  letter-spacing: 0.15em;
 }
 </style>
