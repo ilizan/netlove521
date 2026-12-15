@@ -1,74 +1,74 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { elapsedAt } from '../time'
 
-// 原站 setFullYear(2012, 12, 31) 的月份从 0 开始，实际是 2013 年 1 月 31 日。
-const start = new Date(2013, 0, 31, 21, 4).getTime()
-const now = ref(Date.now())
-const pad = (value) => String(value).padStart(2, '0')
-
-const elapsed = computed(() => {
-  const seconds = Math.floor((now.value - start) / 1000)
-  return {
-    days: Math.floor(seconds / 86400),
-    hours: pad(Math.floor(seconds / 3600) % 24),
-    minutes: pad(Math.floor(seconds / 60) % 60),
-    seconds: pad(seconds % 60),
-  }
-})
-
+const elapsed = ref(elapsedAt(Date.now()))
 let timer
 onMounted(() => {
-  timer = setInterval(() => {
-    now.value = Date.now()
-  }, 1000)
+  timer = setInterval(() => { elapsed.value = elapsedAt(Date.now()) }, 1000)
 })
 onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
   <section class="clock">
-    <h2>lizan与lixiangyu相恋</h2>
-    <div role="timer">
-      第 <span>{{ elapsed.days }}</span> 天<br />
-      <span>{{ elapsed.hours }}</span> 小时
-      <span>{{ elapsed.minutes }}</span> 分钟
-      <span>{{ elapsed.seconds }}</span> 秒
+    <h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21C5 15 1 12 1 7a5.6 5.6 0 0 1 11-1 5.6 5.6 0 0 1 11 1c0 5-4 8-11 14Z" />
+      </svg>
+      我们已相恋
+    </h2>
+    <div role="timer" aria-label="相恋时长">
+      <span v-for="(value, unit) in elapsed" :key="unit"><b>{{ value }}</b>{{ unit }}</span>
     </div>
-    <p class="promise">一日三餐，四季有你。</p>
   </section>
 </template>
 
 <style scoped>
-.clock {
-  width: 70%;
-  margin: 0 auto;
-  padding: 10px 0;
-  background: rgb(134 130 130 / 50%);
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
-}
-
 h2 {
-  display: inline;
-  margin: 0;
-  background: linear-gradient(to right, red, blue);
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 0 3px rgb(255 255 255 / 70%));
-  font-size: 20px;
-  font-weight: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--peach);
+  font: 400 clamp(15px, 1.15vw, 21px)/1.4 WenKai, serif;
+  letter-spacing: .2em;
 }
-
+h2::after {
+  content: "";
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, #e5b48e99, transparent);
+}
+svg { width: 16px; fill: #ef9b8b; stroke: none; animation: beat 1.9s ease-in-out infinite; }
+@keyframes beat {
+  12%, 32% { transform: scale(1.16); }
+  0%, 23%, 44% { transform: scale(1); }
+}
+[role=timer] {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: .62em;
+  font-size: clamp(34px, 3.3vw, 64px);
+}
 span {
-  color: red;
-  font-size: 20px;
-  text-shadow: 0 0 3px rgb(255 255 255 / 75%), 3px 3px 1px rgb(0 0 0 / 20%);
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55em;
+  color: #f1d9bf;
+  font: 400 .39em/1 WenKai, serif;
 }
-
-.promise {
-  margin: 6px 0 0;
-  font-size: 16px;
-  letter-spacing: 0.15em;
+b {
+  min-width: 1em;
+  color: var(--ivory);
+  font: 400 2.564em/1 Display, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@media (max-aspect-ratio: 19/20), (max-width: 600px) {
+  h2 { gap: 7px; font-size: 14px; }
+  svg { width: 13px; }
+  [role=timer] { font-size: clamp(22px, 6.5vw, 40px); gap: .4em; margin-top: 7px; }
+  span { gap: .25em; font-size: .46em; }
+  b { font-size: 2.17em; }
 }
 </style>

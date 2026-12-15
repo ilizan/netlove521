@@ -1,60 +1,216 @@
 @font-face {
-  font-family: "Love Heart";
-  src: url("./assets/heart.woff2") format("woff2");
+  font-family: Display;
+  src: url("./assets/fonts/cormorant-garamond.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Signature;
+  src: url("./assets/fonts/mrs-saint-delafield.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: WenKai;
+  src: url("./assets/fonts/wenkai.ttf") format("truetype");
+  font-display: swap;
 }
 
-body {
-  margin: 0;
-  background: #160e0b;
-  color: white;
-  font-family: "PingFang SC", "Lantinghei SC", "Microsoft YaHei", Arial, sans-serif;
+:root {
+  --ivory: #fff7e9;
+  --peach: #f2caa5;
+  --side: 6.5vw;
+  color: var(--ivory);
+  background: #1a0f0b;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-
-.page {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 2px solid var(--peach); outline-offset: 6px; }
+svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.cover {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
-  padding-bottom: min(20px, 3svh);
-  text-align: center;
+  padding: 5.5svh var(--side) 7svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.backdrop, .backdrop::before, .backdrop::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.backdrop {
+  z-index: -2;
+  overflow: hidden;
+  background: #190f0a;
+}
+.backdrop img {
+  position: absolute;
+  height: 100%;
+  width: 94%;
+  right: 0;
+  object-fit: cover;
+  object-position: 34% 16%;
+  filter: contrast(1.13) saturate(.9) brightness(.93);
+  mask-image: linear-gradient(90deg, transparent, #000 31%);
+}
+.backdrop::before {
+  content: "";
+  z-index: 1;
   background:
-    radial-gradient(circle at 0.5px 0.5px, rgb(0 0 0 / 40%) 0.5px, transparent 0.6px) 0 0 / 3px 3px,
-    url("./assets/background.jpg") 60% top / cover no-repeat;
+    linear-gradient(to top, #130a07dc, #170e091a 35%, transparent 63%),
+    linear-gradient(to right, #180d08ed, #170b069c 25%, transparent 61%),
+    linear-gradient(165deg, #25150955, transparent 50%, #210f0a33),
+    radial-gradient(ellipse 32% 20% at top right, #24130faa, transparent);
 }
-
-.hero {
-  /* 给计时器、文案和底部留白预留空间。 */
-  --available-height: calc(100svh - 145px);
-  box-sizing: border-box;
-  min-height: min(480px, 65svh, var(--available-height));
-  padding-top: min(120px, 16svh);
-  text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
+.backdrop::after {
+  content: "";
+  z-index: 2;
+  background-image: url("./assets/grain.png");
+  mix-blend-mode: soft-light;
+  opacity: .18;
 }
-
+.masthead, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.signature {
+  display: flex;
+  font: 400 clamp(39px, 3.4vw, 62px)/1 Signature, cursive;
+  filter: drop-shadow(0 1px 4px #170c09aa);
+  white-space: nowrap;
+  transform: rotate(-5deg);
+}
+.signature svg {
+  width: .55em;
+  align-self: flex-start;
+  stroke: #f2aa98;
+  stroke-width: 2.4;
+  transform: translate(.1em, -.12em) rotate(12deg);
+}
+.title {
+  align-self: center;
+  width: fit-content;
+  padding: 40px 0;
+  font-size: min(8.6vw, 14.5svh);
+  animation: appear .9s ease-out;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.since {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  font-size: clamp(11px, .9vw, 16px);
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  color: var(--peach);
+}
+.since::before {
+  content: "";
+  width: 3.5em;
+  height: 1px;
+  background: currentColor;
+}
 h1 {
-  margin: 0;
-  font-size: min(100px, 20vw, 17svh);
-  font-weight: normal;
+  margin: .26em 0 .34em -.036em;
+  font: 400 1em/.89 Display, "Times New Roman", serif;
+  letter-spacing: -.045em;
 }
-
-.heart {
+h1 span {
   display: inline-block;
-  color: #f08888;
-  font: 0.8em "Love Heart";
-  animation: heartbeat 1s ease-in-out infinite;
+  font: 400 .94em/0 Signature, cursive;
+  transform: translate(.04em, .06em) rotate(-6deg);
+  color: var(--peach);
 }
-
-@keyframes heartbeat {
-  0%, 20%, 40%, 100% { transform: scale(1); }
-  10%, 30% { transform: scale(0.7); }
+.promise {
+  font: 400 clamp(19px, 1.6vw, 30px)/1.7 WenKai, KaiTi, serif;
+  letter-spacing: .25em;
+  color: #ffe4ce;
+  width: fit-content;
+  animation: write 1.2s steps(10) .55s backwards;
 }
+@keyframes write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+footer { align-items: flex-end; }
+.letter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.letter img {
+  width: clamp(84px, 7.5vw, 144px);
+  filter: drop-shadow(1px 7px 8px #140b07aa);
+  transform: rotate(10deg);
+  transition: transform .5s cubic-bezier(.22,.68,.19,1.4);
+}
+.letter span {
+  font: 400 clamp(17px, 1.36vw, 24px)/1.5 WenKai, serif;
+  letter-spacing: .15em;
+  transform: rotate(-6deg);
+}
+.letter svg { display: block; width: 3em; margin: 0 0 0 auto; color: var(--peach); }
+.letter:is(:hover,:focus-visible) img { transform: rotate(-4deg) translateY(-10px) scale(1.1); }
 
-@media (max-aspect-ratio: 1/1) {
-  .hero {
-    padding-top: 45svh;
-    min-height: min(75svh, var(--available-height));
+@media (max-aspect-ratio: 6/5) {
+  .backdrop img { object-position: 46% 16%; }
+}
+@media (max-aspect-ratio: 19/20) {
+  .cover { padding-block: max(32px, 4svh) max(32px, 6svh); }
+  .signature { font-size: 38px; }
+  .backdrop img {
+    width: 100%;
+    height: 82%;
+    object-position: 60% 0%;
+    mask-image: linear-gradient(#000 55%, transparent);
   }
+  .backdrop::before {
+    background: linear-gradient(to top, #160b08 4%, #1b0f0bb3 28%, transparent 59%, transparent 83%, #160b08ef),
+      radial-gradient(ellipse 65% 18% at 10% 5%, #160b085c, transparent),
+      linear-gradient(40deg, #1b0e09d9 17%, transparent 56%);
+  }
+  .title {
+    align-self: end;
+    font-size: min(17vw, 9.8svh);
+    padding: 28svh 0 6svh;
+    text-shadow: 0 1px 6px #180a07b3;
+  }
+  h1 { margin-block: .37em .42em; }
+  .since { font-size: 11px; color: #ffdfbc; }
+  .promise { font-size: clamp(17px, 4.3vw, 23px); }
+  .letter { flex-direction: column-reverse; gap: 7px; }
+  .letter span { font-size: 14px; letter-spacing: .08em; transform: none; }
+  .letter img { width: clamp(54px, 15vw, 96px); }
+  .letter svg { display: none; }
 }
-
+@media (max-aspect-ratio: 19/20) and (max-height: 680px) {
+  .cover { padding-block: 20px 24px; }
+  .title { padding-bottom: 4.5svh; }
+  .signature { font-size: 34px; }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .cover { padding-block: 5vh; }
+  .title { padding: 12px 0; font-size: 12vh; }
+  .promise { font-size: 16px; }
+  .signature { font-size: 33px; }
+  .letter img { width: 64px; }
+  .letter span { font-size: 15px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .heart { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
