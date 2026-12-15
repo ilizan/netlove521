@@ -1,0 +1,58 @@
+@font-face {
+  font-family: "Love Heart";
+  src: url("./assets/heart.woff2") format("woff2");
+}
+
+body {
+  margin: 0;
+  background: #160e0b;
+  color: white;
+  font-family: "PingFang SC", "Lantinghei SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: min(20px, 4svh);
+  text-align: center;
+  background:
+    radial-gradient(circle at 0.5px 0.5px, rgb(0 0 0 / 40%) 0.5px, transparent 0.6px) 0 0 / 3px 3px,
+    url("./assets/background.jpg") 60% top / cover no-repeat;
+}
+
+.hero {
+  box-sizing: border-box;
+  min-height: min(480px, 65svh);
+  padding-top: min(120px, 16svh);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
+}
+
+h1 {
+  margin: 0;
+  font-size: min(100px, 20vw, 17svh);
+  font-weight: normal;
+}
+
+.heart {
+  display: inline-block;
+  color: #f08888;
+  font: 0.8em "Love Heart";
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 20%, 40%, 100% { transform: scale(1); }
+  10%, 30% { transform: scale(0.7); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    padding-top: 45svh;
+    min-height: 75svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart { animation: none; }
+}
